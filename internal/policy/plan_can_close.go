@@ -24,10 +24,8 @@ func EvaluatePlanCanClose(ctx Context) (Result, error) {
 		result.IDs = missing
 		return result, nil
 	}
-	budgetRemaining := ctx.Budget - ctx.Cost
-	budgetFullyConsumed := budgetRemaining <= 0
-	if budgetFullyConsumed {
-		return deny("plan_cost_unsettled", "plan has no remaining approved budget"), nil
+	if ctx.Cost > ctx.Budget {
+		return deny("plan_cost_unsettled", "plan actual cost exceeds budget without approval"), nil
 	}
 	return allow("plan can close"), nil
 }
